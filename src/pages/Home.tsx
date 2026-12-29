@@ -49,7 +49,12 @@ export default function Home() {
       <div className="btns">{ph === "pause" ? <a className="btn" href="#mitmachen">Mitmachen</a> : <a className="btn" href="#termine">Termine und Tickets</a>}<a className="btn b2" href="#stueck">Worum geht es?</a></div></div>
       {plakat?.url ? <img className="pl" src={plakat.url} alt={plakat.titel || `Plakat: ${s.titel}`} /> : s.jahr === 2027 ? <Plakat /> : null}</div></section>
 
-    {ph !== "pause" && erste && <section className="band facts"><div className="in"><div><b>{d.auffuehrungen.length} Vorstellungen</b>{datumKurz(erste.datum)} bis {datumKurz(letzte.datum)} {letzte.datum.slice(0, 4)}</div><div><b>{uhr(tag?.zeit ?? "20:00")}</b>Theaterbar ab 19.00 Uhr</div><div><b>Gemeindesaal</b>Via Nova 43, Flims Dorf</div><div><b>{s.preis}</b>Eintritt pro Person</div></div></section>}
+    {ph !== "pause" && erste && <section className="band facts" aria-label="Das Wichtigste in Kürze"><ul className="in">{([
+      ["M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", `${d.auffuehrungen.length} Vorstellungen`, `${datumKurz(erste.datum)} bis ${datumKurz(letzte.datum)} ${letzte.datum.slice(0, 4)}`],
+      ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2", uhr(tag?.zeit ?? "20:00"), "Theaterbar ab 19.00 Uhr"],
+      ["M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 7.500a2 2 0 1 0 0 4a2 2 0 0 0 0-4", "Gemeindesaal", "Via Nova 43, Flims Dorf"],
+      ["M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3zM14 7v10", s.preis, "Eintritt pro Person"]] as const)
+      .map(([icon, gross, klein]) => <li key={icon}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg><div><b>{gross}</b><span>{klein}</span></div></li>)}</ul></section>}
 
     <section className="band" id="stueck"><div className="in two"><div className="stackv"><h2>{s.schlagzeile || s.titel}</h2>{s.fassung && <p className="small">Schweizerdeutsche Fassung: {s.fassung}</p>}</div><p className="text">{s.inhalt}</p></div></section>
 
