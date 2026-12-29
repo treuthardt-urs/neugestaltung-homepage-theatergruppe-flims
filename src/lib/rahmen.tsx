@@ -1,14 +1,19 @@
 // Gemeinsame Teile aller öffentlichen Seiten: Kopf, Fuss, Medien, Fotogalerie
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useDaten } from "./kontext";
 import { ALTES_ARCHIV, youtubeId, type Medium } from "./daten";
+
+// Direkte Links zu Google Maps und das Theatertelefon
+export const KARTE = { saal: "https://www.google.com/maps/search/?api=1&query=Via+Nova+43%2C+7017+Flims+Dorf", flurettas: "https://www.google.com/maps/search/?api=1&query=Flurettas%2C+Via+Nova+57%2C+7017+Flims+Dorf" };
+export const Karte = ({ zu, children }: { zu: keyof typeof KARTE; children: ReactNode }) => <a href={KARTE[zu]} target="_blank" rel="noopener noreferrer" title="In Google Maps öffnen">{children}</a>;
+export const Telefon = () => <a href="tel:+41764931424">+41 76 493 14 24</a>;
 
 export function Kopf() {
   return <div className="nav"><Link to="/"><img src="/img/logo.png" alt="Theatergruppe Flims, zur Startseite" /></Link><nav aria-label="Hauptmenü"><Link to="/#termine">Termine und Tickets</Link><Link to="/#ensemble">Wer spielt</Link><Link to="/#bar">Theaterbar</Link><Link to="/verein">Verein</Link><Link to="/archiv">Archiv</Link><Link to="/#mitmachen">Mach mit</Link></nav></div>;
 }
 export function Fuss() {
-  return <footer className="band"><div className="in"><p>Theatergruppe Flims<br />Via las Pleuncas 15<br />7017 Flims Dorf</p><p>Theatertelefon 076 493 14 24<br />Dienstag bis Samstag, zu den Öffnungszeiten von Flurettas</p><p><Link to="/rechtliches">Impressum und Datenschutz</Link><br /><Link to="/pflege">Anmelden für Mitglieder</Link></p></div></footer>;
+  return <footer className="band"><div className="in"><p>Theatergruppe Flims<br />Via las Pleuncas 15<br />7017 Flims Dorf</p><p>Theatertelefon <Telefon /><br />Dienstag bis Samstag, zu den Öffnungszeiten von <Karte zu="flurettas">Flurettas</Karte></p><p><Link to="/rechtliches">Impressum und Datenschutz</Link><br /><Link to="/pflege">Anmelden für Mitglieder</Link></p></div></footer>;
 }
 // Springt beim Seitenwechsel nach oben oder zum Abschnitt aus dem Link (z. B. /#termine)
 export function Sprung() {

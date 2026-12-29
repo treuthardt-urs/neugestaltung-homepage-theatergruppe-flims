@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDaten } from "../lib/kontext";
 import { AMPEL, datumKurz, datumLang, jetzt, phase, uhr } from "../lib/daten";
-import { Fuss, Galerie, Kopf, MedienBild } from "../lib/rahmen";
+import { Fuss, Galerie, Karte, Kopf, MedienBild, Telefon } from "../lib/rahmen";
 import { Figur, Plakat, Saalplan } from "../lib/zeichnungen";
 
 const SPONSOREN = [["gemeinde-flims", "Gemeinde Flims"], ["bvv", "Bündner Verband für Volkstheater"], ["faehfaeh", "Faeh+Faeh Film"], ["holzbau-candrian", "Holzbau Candrian"], ["maler-hardegger", "Malergeschäft Hardegger"], ["tgw", "Theatergruppe Walenstadt"]];
@@ -35,7 +35,7 @@ export default function Home() {
     {ph !== "pause" && erste && <section className="band facts" aria-label="Das Wichtigste in Kürze"><ul className="in">{([
       ["M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", `${d.auffuehrungen.length} Vorstellungen`, `${datumKurz(erste.datum)} bis ${datumKurz(letzte.datum)} ${letzte.datum.slice(0, 4)}`],
       ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2", uhr(tag?.zeit ?? "20:00"), "Theaterbar ab 19.00 Uhr"],
-      ["M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 7.500a2 2 0 1 0 0 4a2 2 0 0 0 0-4", "Gemeindesaal", "Via Nova 43, Flims Dorf"],
+      ["M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 7.500a2 2 0 1 0 0 4a2 2 0 0 0 0-4", "Gemeindesaal", <>Altes Schulhaus, <Karte zu="saal">Via Nova 43, Flims Dorf</Karte></>],
       ["M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3zM14 7v10", s.preis, "Eintritt pro Person"]] as const)
       .map(([icon, gross, klein]) => <li key={icon}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg><div><b>{gross}</b><span>{klein}</span></div></li>)}</ul></section>}
 
@@ -52,11 +52,11 @@ export default function Home() {
         <div className="tick" aria-live="polite"><h3>{datumLang(tag.datum)}</h3>{tag.hinweis && <p><strong>{tag.hinweis}</strong></p>}
           <p className={"st " + (ph === "vorher" || stand !== "ok" ? "wait" : { frei: "ok", wenige: "few", voll: "no" }[tag.ampel])}>{ph === "vorher" ? `Vorverkauf ab ${datumKurz(vvTag)}` : stand !== "ok" ? "Auskunft am Theatertelefon" : AMPEL[tag.ampel].lang}</p>
           {ph === "verkauf" && stand === "ok" && tag.ampel === "voll" ? <p>Dieser Abend ist voll, auch an der Abendkasse gibt es keine Tickets mehr. Wähle im Kalender ein anderes Datum.</p> : <>
-            <dl><dt>Beginn</dt><dd>{uhr(tag.zeit)}</dd><dt>Eintritt</dt><dd>{s.preis}</dd><dt>Ort</dt><dd>Gemeindesaal, Flims Dorf</dd>{d.barabende.filter(b => b.datum === tag.datum).map(b => <span key={b.id} style={{ display: "contents" }}><dt>Theaterbar</dt><dd><a href="#bar">{b.titel}</a></dd></span>)}</dl>
+            <dl><dt>Beginn</dt><dd>{uhr(tag.zeit)}</dd><dt>Eintritt</dt><dd>{s.preis}</dd><dt>Ort</dt><dd>Gemeindesaal im alten Schulhaus<br /><Karte zu="saal">Via Nova 43, Flims Dorf</Karte></dd>{d.barabende.filter(b => b.datum === tag.datum).map(b => <span key={b.id} style={{ display: "contents" }}><dt>Theaterbar</dt><dd><a href="#bar">{b.titel}</a></dd></span>)}</dl>
             <div className="btns"><a className="btn" href="#tickets">So kommst du zu Tickets</a></div></>}</div></div>}
       {ph !== "pause" && tag && <div className="stackv" id="tickets"><h3 className="mittel">Hier bekommst du Tickets</h3><div className="zweik">
-        <div className="tkarte"><h4>Vorverkauf im Flurettas</h4><p>{ph === "vorher" ? <>Ab <strong>{datumLang(vvTag)}, {vvZeit}</strong>, in Flims Dorf.</> : "In Flims Dorf, Dienstag bis Samstag zu den Öffnungszeiten."}</p><p>Theatertelefon <a href="tel:+41764931424">076 493 14 24</a>{ph === "vorher" && ", Dienstag bis Samstag zu den Öffnungszeiten von Flurettas"}. Keine Reservationen per SMS.</p></div>
-        <div className="tkarte"><h4>Abendkasse im Gemeindesaal</h4><p>Am Theaterabend, <strong>solange der Abend nicht ausverkauft ist</strong>.</p><p>Reservierte Tickets bitte bis 19.30 Uhr abholen.</p></div></div>
+        <div className="tkarte"><h4>Vorverkauf im Flurettas</h4><p>{ph === "vorher" ? <>Ab <strong>{datumLang(vvTag)}, {vvZeit}</strong>.</> : "Dienstag bis Samstag zu den Öffnungszeiten."}</p><p>Flurettas, <Karte zu="flurettas">Via Nova 57, 7017 Flims Dorf</Karte></p><p>Theatertelefon <Telefon />{ph === "vorher" && ", Dienstag bis Samstag zu den Öffnungszeiten von Flurettas"}. Keine Reservationen per SMS.</p></div>
+        <div className="tkarte"><h4>Abendkasse im Gemeindesaal</h4><p>Am Theaterabend, <strong>solange der Abend nicht ausverkauft ist</strong>.</p><p>Altes Schulhaus, <Karte zu="saal">Via Nova 43, 7017 Flims Dorf</Karte></p><p>Reservierte Tickets bitte bis 19.30 Uhr abholen.</p></div></div>
         <details className="saal"><summary>Saalplan: Wo ist mein Platz?</summary>{saalplan?.url ? <img src={saalplan.url} alt={saalplan.titel || "Saalplan mit nummerierten Plätzen"} /> : <><p className="small">Die Plätze sind nummeriert. Am Handy kannst du den Plan seitlich schieben.</p><div className="schieb" tabIndex={0} role="group" aria-label="Saalplan"><Saalplan /></div></>}</details></div>}</div></section>
 
     {d.rollen.length > 0 && <section className="band" id="ensemble"><div className="in stackv" style={{ gap: 32 }}><h2>Wer auf der Bühne steht</h2><div className="cast">{d.rollen.map(r => { const p = frei.find(m => m.zweck === "rolle:" + r.id); return <figure key={r.id}>{p?.url ? <img src={p.url} alt={`${r.name} als ${r.rolle}`} loading="lazy" /> : <Figur art={r.figur} />}<figcaption><b>{r.rolle}</b><span>{r.beschreibung}</span><em>{r.name}</em></figcaption></figure>; })}</div></div></section>}
@@ -75,7 +75,7 @@ export default function Home() {
 
     <section className="band" id="verein"><div className="in two"><div className="stackv" style={{ alignContent: "center" }}><h2>Seit 1977 glauben wir daran</h2><p>Ein paar Theaterbegeisterte haben die Theatergruppe Flims gegründet, obwohl einige im Dorf zweifelten. Heute bringen wir jeden Winter ein Stück auf die Bühne.</p><div className="btns"><Link className="btn" to="/verein">Mehr über den Verein</Link></div></div><img className="big" src="/img/geschichte.jpg" alt="Historisches Gruppenbild der Theatergruppe im Freien" loading="lazy" /></div></section>
 
-    <section className="band join" id="mitmachen"><div className="in two"><div className="stackv"><h2>Lust auf die Bühne? Oder lieber dahinter?</h2><p>Bei uns gibt es viel zu tun: spielen, Bühne bauen, Technik, Maske und Kostüme, Theaterbar.</p><p>Du wirst Mitglied im Verein, danach verteilen wir die Aufgaben. Wichtig ist, dass du bereit bist, überall mit anzupacken. Die Proben beginnen jeweils im September.</p><p><strong>Schreib uns, wenn du dabei sein möchtest:</strong></p><div className="btns"><a className="btn" href="mailto:info@theatergruppeflims.ch?subject=Ich%20m%C3%B6chte%20mitmachen">info@theatergruppeflims.ch</a></div></div>
+    <section className="band join" id="mitmachen"><div className="in two"><div className="stackv"><h2>Lust auf die Bühne? Oder lieber dahinter?</h2><p>Bei uns gibt es viel zu tun: spielen, soufflieren, Bühne bauen, Technik, Maske und Kostüme, Theaterbar.</p><p>Du wirst Mitglied im Verein, danach verteilen wir die Aufgaben. Wichtig ist, dass du bereit bist, überall mit anzupacken. Die Proben beginnen jeweils im September.</p><p><strong>Schreib uns, wenn du dabei sein möchtest:</strong></p><div className="btns"><a className="btn" href="mailto:info@theatergruppeflims.ch?subject=Ich%20m%C3%B6chte%20mitmachen">info@theatergruppeflims.ch</a></div></div>
       <div className="reise"><p>Das Beste am Mitmachen</p><h3>Unsere Theaterreise</h3><p>Mit den Einnahmen der Saison gehen wir jedes Jahr zusammen auf Reise. Jede ist speziell, und lustig wird es immer.</p></div></div></section>
     <section className="band"><div className="in stackv" style={{ gap: 24 }}><h3>Danke an unsere Sponsoren und Partner</h3><div className="sp">{SPONSOREN.map(x => <div key={x[0]}><img src={`/img/sp-${x[0]}.png`} alt={x[1]} loading="lazy" /></div>)}</div></div></section>
     </main>

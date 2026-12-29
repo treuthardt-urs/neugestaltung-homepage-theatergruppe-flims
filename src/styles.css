@@ -118,3 +118,4 @@ dialog video,dialog .yt{width:100%;height:min(68vh,720px);border:0;border-radius
 .plan rect{fill:var(--soft);stroke:var(--mute)}.plan text{font:600 14px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.plan .buehne{fill:var(--acc);stroke:none}.plan .gross{font-size:18px}.plan .buehne+.gross{fill:#fff}
 .join{padding-block:clamp(60px,8vw,120px)}.join .two{align-items:center}.reise{background:#fff;color:#1c1517;border-radius:10px;padding:clamp(24px,4vw,44px);display:grid;gap:12px}.reise h3{font-size:clamp(34px,4.4vw,52px)}
 @media(max-width:700px){.zweik{grid-template-columns:minmax(0,1fr)}}
+.facts a{color:var(--acc)}
