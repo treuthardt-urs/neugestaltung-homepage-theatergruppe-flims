@@ -24,7 +24,8 @@ Der Saalplan ist gezeichnet. Ein freigegebenes Bild mit `zweck = 'saalplan'` ers
 6. Alle Regeln gelten in der Datenbank (Row Level Security), nicht nur in der Oberfläche.
 7. Es bleibt immer mindestens ein Admin.
 8. Die Saisonphase ergibt sich automatisch aus Vorverkaufsbeginn und Spieldaten, Zeitzone Europe/Zurich.
-9. Keine externen Schriften, keine Analyse, YouTube erst nach Klick laden.
+9. Keine externen Schriften und keine zusätzlichen Analyse- oder Werbedienste (die eingebaute Statistik von Lovable ist in der Datenschutzerklärung genannt). YouTube erst nach Klick laden.
+10. Backend in der **Region Europe** anlegen. Die Region lässt sich danach nicht mehr ändern.
 
 Hinweis: Die Tabelle `archiv` darf nur `admin` ändern (Saison abschliessen).
 
