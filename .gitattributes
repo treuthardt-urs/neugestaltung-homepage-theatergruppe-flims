@@ -1,3 +1,4 @@
 entwurf export-ignore
 anleitung export-ignore
 supabase/rechte-test* export-ignore
+DOMAIN-UMSTELLEN.md export-ignore

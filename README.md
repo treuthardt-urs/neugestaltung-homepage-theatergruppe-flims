@@ -7,6 +7,7 @@ Neue Website mit Pflegebereich. Gebaut für den Import in Lovable.
 - `anleitung/` Pflegeanleitung für die Mitglieder
 - `entwurf/` erster Entwurf vom Dezember 2026
 - `LOVABLE.md` Übergabe und Regeln für Lovable
+- `DOMAIN-UMSTELLEN.md` Anleitung für die DNS-Einträge bei Hostpoint
 
 ```
 npm install
