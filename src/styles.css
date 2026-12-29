@@ -1,7 +1,7 @@
 :root{--acc:#b3202c;color-scheme:light dark;--bg:light-dark(#fff,#171314);--ink:light-dark(#1c1517,#f6efee);--soft:light-dark(#f1eeee,#241d1f);--mute:light-dark(#62575a,#b9acae);--line:light-dark(#d8d0d1,#43383b);--link:light-dark(var(--acc),#ff9c9f);--ok:light-dark(#1d6b45,#7fd3a6);--few:light-dark(#8a5300,#f3bd62);--no:light-dark(#62575a,#b9acae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;scroll-behavior:smooth}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gloock,"Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:23px}
@@ -66,7 +66,7 @@ dialog div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 1
 dialog button{min-height:44px;min-width:44px;padding:6px 16px;border-radius:6px;border:1px solid #fff8;background:none;color:#fff;cursor:pointer}
 @media(max-width:860px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.three,footer .in{grid-template-columns:minmax(0,1fr)}.sp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.nav{display:grid;gap:6px}.nav nav{margin:0 -8px}.cast,.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.year,ol.q{grid-template-columns:minmax(0,1fr)}.names{columns:2 120px}.cal button small{font-size:12px;font-weight:500}}
-@media(prefers-reduced-motion:reduce){.toe{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.toe{animation:none}}
 
 .hero .pl{width:100%;max-height:600px;object-fit:contain;align-self:end}
 .wichtig{background:#fff;color:#1c1517;border-radius:8px;padding:14px 18px;max-width:440px}.hero .wichtig p{font-size:17px}.wichtig b{font:400 24px/1.15 Gloock,serif;display:block}
@@ -122,3 +122,6 @@ dialog video,dialog .yt{width:100%;height:min(68vh,720px);border:0;border-radius
 .arch b{hyphens:auto;overflow-wrap:break-word}
 @media(max-width:600px){.amp{grid-template-columns:minmax(0,1fr)}.amp button{min-height:48px}}
 @media(max-width:350px){.arch b{font-size:17px}}
+/* Menü am Handy: alle sechs Punkte sichtbar, nichts zum Schieben */
+.big{aspect-ratio:4/3}
+@media(max-width:860px){.nav{display:grid;gap:10px}.nav nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;overflow:visible}.nav nav a{display:grid;place-items:center;text-align:center;background:var(--soft);border-radius:8px;padding:8px 4px;min-height:48px;font-size:16px}.nav .lang{display:none}}

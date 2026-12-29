@@ -10,7 +10,7 @@ export const Karte = ({ zu, children }: { zu: keyof typeof KARTE; children: Reac
 export const Telefon = () => <a href="tel:+41764931424">+41 76 493 14 24</a>;
 
 export function Kopf() {
-  return <div className="nav"><Link to="/"><img src="/img/logo.png" alt="Theatergruppe Flims, zur Startseite" /></Link><nav aria-label="Hauptmenü"><Link to="/#termine">Termine und Tickets</Link><Link to="/#ensemble">Wer spielt</Link><Link to="/#bar">Theaterbar</Link><Link to="/verein">Verein</Link><Link to="/archiv">Archiv</Link><Link to="/#mitmachen">Mach mit</Link></nav></div>;
+  return <div className="nav"><Link to="/"><img src="/img/logo.png" alt="Theatergruppe Flims, zur Startseite" /></Link><nav aria-label="Hauptmenü"><Link to="/#termine">Termine<span className="lang">&nbsp;und Tickets</span></Link><Link to="/#ensemble">Wer spielt</Link><Link to="/#bar">Theaterbar</Link><Link to="/verein">Verein</Link><Link to="/archiv">Archiv</Link><Link to="/#mitmachen">Mach mit</Link></nav></div>;
 }
 export function Fuss() {
   return <footer className="band"><div className="in"><p>Theatergruppe Flims<br />Via las Pleuncas 15<br />7017 Flims Dorf</p><p>Theatertelefon <Telefon /><br />Dienstag bis Samstag, zu den Öffnungszeiten von <Karte zu="flurettas">Flurettas</Karte></p><p><Link to="/rechtliches">Impressum und Datenschutz</Link><br /><Link to="/pflege">Anmelden für Mitglieder</Link></p></div></footer>;
