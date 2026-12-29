@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theatergruppe Flims Website-Entwurf</title>
+<meta name="claude:search" content="Klickbarer Entwurf für eine neue Website der Theatergruppe Flims, mit Plan. Zeigt das Stück 2027 als rotes Plakat, Aufführungskalender mit Ampel, Ensemble, Vereinsleben und Fotoarchiv. Eine zweite Ansicht zeigt das Pflegeformular, eine dritte Zeitplan und offene Fragen. Auch: Website-Mockup, Konzept, Redesign-Vorschlag für einen Theaterverein.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171314);--ink:light-dark(#1c1517,#f6efee);--soft:light-dark(#f1eeee,#241d1f);--mute:light-dark(#62575a,#b9acae);--line:light-dark(#d8d0d1,#43383b);--acc:#b3202c;--link:light-dark(var(--acc),#ff9c9f);--ok:light-dark(#1d6b45,#7fd3a6);--few:light-dark(#8a5300,#f3bd62);--no:light-dark(#62575a,#b9acae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:132px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,"Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:23px}
+p{margin:0;max-width:66ch}a{color:var(--link)}img{display:block;max-width:100%}
+button,select,input{font:inherit;color:inherit}button,a,select,input{outline-offset:3px}
+:focus-visible{outline:3px solid var(--link)}
+[hidden]{display:none!important}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.soft{background:var(--soft)}.stackv{display:grid;gap:18px;align-content:start}.small{font-size:14.5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+/* Rahmen des Entwurfs */
+#frame{position:sticky;top:0;z-index:9;background:#1c1517;color:#fff;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;font-size:14.5px}
+#frame nav{display:flex;gap:4px}
+#frame a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;min-height:44px;display:flex;align-items:center;font-weight:600}
+#frame a[aria-current]{background:#fff;color:#1c1517}
+/* Website */
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:var(--bg)}
+.nav img{height:58px;width:auto;background:#fff}
+.nav div{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+.nav div a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;font-weight:600;min-height:44px}
+.nav div a:hover{text-decoration:underline}
+.hero{background:var(--acc);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:24px;padding-inline:0}
+.hero .txt{padding-block:clamp(36px,6vw,88px);display:grid;gap:20px;align-self:center}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.98;overflow-wrap:break-word}
+.hero p{font-size:19px;max-width:40ch}
+.hero svg{overflow:visible;display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;background:var(--acc);color:#fff}
+.hero .btn{background:#fff;color:#1c1517}.hero .btn.b2{background:none;color:#fff;border-color:#fff}
+.toe{transform-box:fill-box;transform-origin:50% 100%;animation:w 5s infinite}
+@keyframes w{0%,86%,100%{transform:none}90%{transform:rotate(-9deg)}94%{transform:rotate(7deg)}97%{transform:rotate(-5deg)}}
+.facts{background:#1c1517;color:#fff}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts b{display:block;font:400 25px/1.15 Gloock,serif}.facts{padding-block:24px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal span,.cal button{aspect-ratio:1/1.08;display:grid;place-content:center;text-align:center;border-radius:6px;font-weight:600;border:0;padding:0}
+.cal .h{aspect-ratio:auto;font-size:14px;color:var(--mute);padding:4px 0}
+.cal .d{color:var(--mute);background:var(--bg);font-weight:400}
+.cal button{background:var(--acc);color:#fff;cursor:pointer;font-size:clamp(18px,2.4vw,25px);line-height:1.1}
+.cal button small{font-size:13px;font-weight:600}
+.cal button.no{background:light-dark(#d5cccd,#4a3f42);color:light-dark(#3f3638,#e6dcdd)}
+.cal button[aria-pressed=true]{position:relative;z-index:1;box-shadow:0 0 0 3px var(--soft),0 0 0 6px var(--ink)}
+.tick{background:var(--bg);border-radius:10px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;align-content:start}
+.tick h3{font-size:clamp(28px,3.4vw,38px)}
+.st{font-weight:700;display:flex;align-items:center;gap:10px;font-size:19px}
+.st::before{content:"";width:15px;height:15px;border-radius:50%;background:currentColor;flex:none}
+.st.ok{color:var(--ok)}.st.few{color:var(--few)}.st.few::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:2px solid}.st.no{color:var(--no)}.st.no::before{height:4px;border-radius:0}.st.wait{color:var(--ink)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.cast{align-items:start;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
+.cast figure{margin:0}.cast svg{display:block;width:100%;border-radius:8px;background:var(--c)}
+figcaption{padding-top:10px;line-height:1.35}figcaption b{display:block;font:400 20px/1.2 Gloock,serif}figcaption span{display:block;font-size:14.5px;color:var(--mute)}figcaption em{font-style:normal;font-weight:600;font-size:15.5px}
+.slot{border:2px dashed var(--mute);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:center;font-size:15px;color:var(--mute)}.slot b{font:400 20px/1.2 Gloock,serif;color:var(--ink)}.arch .slot{aspect-ratio:3/2;margin:0}.cast .slot{aspect-ratio:10/11}
+.names{columns:3 150px;padding:0;margin:0;list-style:none;font-size:16px;line-height:1.8}
+.big{width:100%;height:100%;max-height:440px;object-fit:cover;border-radius:8px}
+.year{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.live figure{margin:0}.live img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}.live figure:first-child{grid-row:span 2}@media(min-width:601px){.live{grid-template-columns:minmax(0,2.17fr) minmax(0,1fr)}}@media(max-width:600px){.live{grid-template-columns:minmax(0,1fr)}}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px;align-items:start}
+.arch button{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block}
+.arch img,.year img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.arch button:hover b{text-decoration:underline}.arch b{display:block;font:400 19px/1.2 Gloock,serif;margin-top:9px}
+.arch button:first-child{grid-column:span 2;grid-row:span 2}.arch button:first-child b{font-size:28px}
+.join{background:var(--acc);color:#fff}.join a{color:#fff}.join .btn{background:#fff;color:#1c1517}
+.sp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.sp div{background:#fff;border-radius:6px;display:grid;place-items:center;padding:12px;height:92px}.sp img{max-height:60px}
+footer{background:#1c1517;color:#fff}footer a{color:#fff}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+dialog{border:0;padding:0;background:#120e0f;color:#fff;width:min(1100px,96vw);border-radius:10px}dialog::backdrop{background:#000c}
+dialog img{width:100%;height:min(68vh,720px);object-fit:contain}
+dialog div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px}dialog p{flex:1 1 200px}
+dialog button{min-height:44px;min-width:44px;padding:6px 16px;border-radius:6px;border:1px solid #fff8;background:none;color:#fff;cursor:pointer}
+/* Pflege */
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.form{background:var(--soft);border-radius:10px;padding:clamp(18px,3vw,32px);display:grid;gap:20px}
+.form label,.form legend{font-weight:600;display:grid;gap:6px;padding:0}fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.form input[type=text],.form select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}.sw i{width:28px;height:28px;border-radius:50%}
+.sw input{width:20px;height:20px;accent-color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;font-weight:400!important}
+.prev{position:sticky;top:90px;border-radius:10px;overflow:hidden;background:var(--acc);color:#fff}
+.prev div{padding:28px;display:grid;gap:12px}.prev strong{font:400 clamp(34px,4.4vw,54px)/1 Gloock,serif;overflow-wrap:break-word}.prev svg{display:block;width:100%}
+/* Plan */
+.steps{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li>b{font:400 22px/1.2 Gloock,serif}.steps li.hot>b{color:var(--link)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}.three>div{display:grid;gap:10px;align-content:start}
+ol.q{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,5vw,72px)}
+@media(max-width:860px){.hero .in,.two,.ed{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .in,.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.three,footer .in{grid-template-columns:minmax(0,1fr)}.prev{position:static;order:-1}.sp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#frame{padding-block:6px}#frame nav{width:100%}#frame a{flex:1;justify-content:center;padding:6px}.nav{display:grid;gap:6px}.nav div{margin:0 -8px}.cast,.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.year,ol.q,.steps li{grid-template-columns:minmax(0,1fr)}.names{columns:2 120px}.cal button small{font-size:12px;font-weight:500}}
+@media(prefers-reduced-motion:reduce){.toe{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="frame"><span>Entwurf: unverbindliche Idee, nicht die offizielle Website</span>
+<nav aria-label="Ansichten des Entwurfs"><a href="#website">Website</a><a href="#pflege">Pflege</a><a href="#plan">Plan</a></nav></div>
+
+<main id="website" data-view>
+<div class="nav"><a href="#website"><img src="../public/img/logo.png" alt="Theatergruppe Flims"></a><div><a href="#stueck">Stück</a><a href="#termine">Termine</a><a href="#ensemble">Ensemble</a><a href="#verein">Verein</a><a href="#archiv">Archiv</a><a href="#mitmachen">Mitmachen</a></div></div>
+
+<section class="hero" style="padding-inline:max(5vw,16px)"><div class="in"><div class="txt">
+<p><strong data-t="kicker"></strong></p><h1 data-t="titel">Nicht meine Leiche!</h1><p data-t="unter">Schwarze Komödie in drei Akten von Jack Smith</p>
+<div class="btns"><a class="btn" id="cta" href="#termine">Termine und Tickets</a><a class="btn b2" href="#stueck">Worum geht es?</a></div></div>
+<svg id="art" viewBox="0 0 600 560" role="img" aria-label="Illustration: Zwei Füsse schauen unter einem weissen Leintuch hervor, am grossen Zeh hängt ein Zettel des Bestattungsinstituts Goldene Harfe">
+<ellipse cx="300" cy="300" rx="330" ry="290" fill="#fff" opacity=".09"/><ellipse cx="300" cy="320" rx="235" ry="215" fill="#fff" opacity=".1"/>
+<path d="M40 400H560V560H40Z" fill="#2a1d20"/><path d="M40 400H560V424H40Z" fill="#4a363a"/>
+<g id="ft"><g><path d="M178 396C160 330 142 262 152 206C160 164 252 158 268 202C284 252 272 334 262 396Z" fill="#f2c3a4"/><path d="M178 396C160 330 142 262 152 206C156 186 176 176 198 173C172 230 188 330 208 396Z" fill="#dda182"/><path d="M176 236Q212 254 254 232" fill="none" stroke="#dda182" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="158" cy="172" rx="14" ry="20" fill="#dda182"/><ellipse cx="179" cy="153" rx="15" ry="23" fill="#f2c3a4"/><ellipse cx="203" cy="142" rx="15" ry="25" fill="#f2c3a4"/><ellipse cx="226" cy="138" rx="15" ry="26" fill="#f2c3a4"/></g>
+<ellipse class="toe" cx="257" cy="146" rx="23" ry="34" fill="#f2c3a4"/></g>
+<g transform="translate(600 0) scale(-1 1)"><path d="M178 396C160 330 142 262 152 206C160 164 252 158 268 202C284 252 272 334 262 396Z" fill="#f2c3a4"/><path d="M268 202C284 252 272 334 262 396H236C250 330 262 250 240 176C254 181 264 190 268 202Z" fill="#dda182"/><path d="M176 236Q212 254 254 232" fill="none" stroke="#dda182" stroke-width="5" stroke-linecap="round"/><ellipse cx="158" cy="172" rx="14" ry="20" fill="#f2c3a4"/><ellipse cx="179" cy="153" rx="15" ry="23" fill="#f2c3a4"/><ellipse cx="203" cy="142" rx="15" ry="25" fill="#f2c3a4"/><ellipse cx="226" cy="138" rx="15" ry="26" fill="#f2c3a4"/><ellipse cx="257" cy="146" rx="23" ry="34" fill="#f2c3a4"/></g>
+<path d="M321 158Q343 172 365 158" fill="none" stroke="#1c1517" stroke-width="4"/><path d="M352 163Q400 176 424 214" fill="none" stroke="#1c1517" stroke-width="3"/>
+<g transform="rotate(9 440 280)"><path d="M392 226L412 204H452L472 226V372H392Z" fill="#1c1517" opacity=".25" transform="translate(9 9)"/><path d="M392 226L412 204H452L472 226V372H392Z" fill="#f4d58a"/><circle cx="432" cy="220" r="6" fill="#1c1517"/><text x="432" y="256" text-anchor="middle" font-family="Gloock,serif" font-size="17" fill="#1c1517">Goldene</text><text x="432" y="275" text-anchor="middle" font-family="Gloock,serif" font-size="17" fill="#1c1517">Harfe</text><path d="M404 292H460M404 312H460M404 332H440" stroke="#1c1517" stroke-width="2"/><path d="M418 352l9 9M427 352l-9 9" stroke="#b3202c" stroke-width="4"/></g>
+<path d="M0 560C14 470 60 372 132 336C196 306 238 352 300 350C362 352 404 306 468 336C540 372 586 470 600 560Z" fill="#fff"/><path d="M132 336C196 306 238 352 300 350C262 390 236 470 232 560H176C180 470 178 390 132 336Z" fill="#e4dcdf"/><path d="M468 336C440 400 432 480 440 560H486C482 480 480 400 468 336Z" fill="#e4dcdf"/><path d="M80 390C64 450 60 510 62 560H92C86 500 84 440 80 390Z" fill="#e4dcdf"/><path d="M340 372C330 440 330 510 336 560H358C348 500 344 440 340 372Z" fill="#efe9eb"/></svg></div></section>
+
+<section class="band facts"><div class="in"><div><b data-t="fakt">7 Vorstellungen</b><span data-t="faktsub">30. Januar bis 20. Februar 2027</span></div><div><b>20.00 Uhr</b>Theater-Bar ab 19.00 Uhr</div><div><b>Gemeindesaal</b>Via Nova 43, Flims Dorf</div><div><b>CHF 15.–</b>Eintritt pro Person</div></div></section>
+
+<section class="band soft"><div class="in stackv" style="gap:28px"><h2>So geht es bei uns auf der Bühne zu</h2><div class="live"><figure><img src="../public/img/2016-1.jpg" alt="Szene mit vier Personen in einer Bar: Leopardenmantel, weisse Perücke, rote Ledersessel"><figcaption><b>As krumms Ding</b><span>2016</span></figcaption></figure><figure><img src="../public/img/2015-3.jpg" alt="Szene mit einer grossen Gruppe im Wirtshaus"><figcaption><b>Im Wii ligt dWohrheit</b><span>2015</span></figcaption></figure><figure><img src="../public/img/2017-3.jpg" alt="Szene mit vier Personen, eine davon mit schwarzer Melone"><figcaption><b>Dr Maischterboxer</b><span>2017</span></figcaption></figure></div></div></section>
+
+<section class="band" id="stueck"><div class="in two"><div class="stackv"><h2>Ein toter Bräutigam, der noch atmet</h2><p class="small">Schweizerdeutsche Fassung: Nick Hasler</p></div><div class="stackv">
+<p>Herbert Schmid führt das Bestattungsinstitut «Goldene Harfe»: korrekt, ruhig, ein wenig langweilig. Bis zum Hochzeitsmorgen seines Freundes David. Der hat am Polterabend mit dem Mafiaboss Koslowski einen Deal gemacht, um seiner Julia den ersehnten Ehering anstecken zu können.</p>
+<p>Zahlen will David nicht. Also spielt er in der «Goldenen Harfe» seine eigene Leiche. Dann steht Julia vor ihrem «toten» Mann, die Beerdigung von Herrn Albin rückt näher, und es müssen Leichen getauscht werden.</p>
+<p><strong>Eine rabenschwarze Komödie, in der Pietät nicht grossgeschrieben wird. Unser herzlichstes Beileid.</strong></p></div></div></section>
+
+<section class="band soft" id="termine"><div class="in stackv" style="gap:32px"><div class="stackv"><h2 data-t="ttitel">Wähle deinen Abend</h2><p data-t="tsub"></p></div>
+<div class="two" id="calbox"><div><div class="cal" id="cal"></div><p class="small" style="margin-top:14px" id="bsp">Die Verfügbarkeit ist im Entwurf ein Beispiel. Die Daten sind echt.</p></div><div class="tick" id="tick" aria-live="polite"></div></div></div></section>
+
+<section class="band" id="ensemble"><div class="in stackv" style="gap:32px"><div class="stackv"><h2>Wer auf der Bühne steht</h2><p>Neun Rollen, neun Leute aus der Theatergruppe.</p><p class="small">Gezeichnete Platzhalter. Hier kommen eure Rollenporträts hin, am besten im Kostüm.</p></div><div class="cast" id="cast"></div></div></section>
+
+<section class="band soft" id="verein"><div class="in stackv" style="gap:44px"><div class="two"><div class="stackv" style="align-content:center"><h2>Seit 1977 glauben wir daran</h2><p>Am 30. April 1977 gründeten ein paar Theaterbegeisterte die Theatergruppe Flims. Einige im Dorf zweifelten, dass sich so etwas durchsetzt. Die Unerschrockenen versuchten es trotzdem.</p><p>Heute wählt unsere Spielkommission jedes Jahr ein Stück aus. Im September beginnen die Proben, Ende Januar geht der Vorhang auf.</p></div><img class="big" src="../public/img/geschichte.jpg" alt="Historisches Gruppenbild der Theatergruppe im Freien"></div>
+<div class="two"><div class="stackv"><h3>Vorstand</h3><dl><dt>Präsident</dt><dd>Mario Zindel</dd><dt>Kassierin</dt><dd>Maaike Frigo</dd><dt>Aktuarin</dt><dd>Ladina Michel</dd><dt>Beisitz</dt><dd>Cynthia Lechmann, Rino Walder</dd></dl><h3 style="margin-top:12px">Spielkommission</h3><p>Fiona Neri, Alissa Schneller, Pascal Streiff, Erio Zoppi</p></div><div class="stackv"><h3>Alle 30 Mitglieder</h3><ul class="names" id="names"></ul></div></div>
+<div class="stackv"><h3>Nach dem Applaus geht es weiter</h3><div class="year"><figure style="margin:0"><img src="../public/img/reise.jpg" alt="Kapellbrücke in Luzern"><figcaption><b>Theaterreise</b><span>Luzern, 2019</span></figcaption></figure><figure style="margin:0"><img src="../public/img/gv.jpg" alt="Gruppenbild an der Generalversammlung vor einem Hauseingang"><figcaption><b>Generalversammlung</b><span>2022</span></figcaption></figure><div class="stackv" style="align-content:center"><p>Ski- und Wandertag, Theaterreise und Bettagsausflug gehören bei uns zum Vereinsjahr wie die Première.</p></div></div></div></div></section>
+
+<section class="band" id="archiv"><div class="in stackv" style="gap:32px"><div class="stackv"><h2>Was wir schon gespielt haben</h2><p>Tippe auf ein Stück, um die Fotos anzusehen.</p></div><div class="arch" id="arch"></div></div></section>
+
+<section class="band join" id="mitmachen"><div class="in two"><div class="stackv"><h2>Lust auf die Bühne? Oder lieber dahinter?</h2></div><div class="stackv"><p>Die Proben beginnen jeweils im September. Schreib uns, wenn du mitspielen oder mithelfen möchtest.</p><div class="btns"><a class="btn" href="mailto:info@theatergruppeflims.ch">info@theatergruppeflims.ch</a></div></div></div></section>
+
+<section class="band"><div class="in stackv" style="gap:24px"><h3>Danke an unsere Sponsoren und Partner</h3><div class="sp"><div><img src="../public/img/sp-gemeinde-flims.png" alt="Gemeinde Flims"></div><div><img src="../public/img/sp-bvv.png" alt="Bündner Verband für Volkstheater"></div><div><img src="../public/img/sp-faehfaeh.png" alt="Faeh+Faeh Film"></div><div><img src="../public/img/sp-holzbau-candrian.png" alt="Holzbau Candrian"></div><div><img src="../public/img/sp-maler-hardegger.png" alt="Malergeschäft Hardegger"></div><div><img src="../public/img/sp-tgw.png" alt="Theatergruppe Walenstadt"></div></div></div></section>
+<footer class="band"><div class="in"><p>Theatergruppe Flims<br>Via las Pleuncas 15<br>7017 Flims Dorf</p><p>Theatertelefon 076 493 14 24<br>Dienstag bis Samstag, zu den Öffnungszeiten von Flurettas</p><p><a href="https://www.instagram.com/theatergruppeflims/">Instagram</a><br><a href="https://www.facebook.com/Theatergruppe-Flims-343877615641846/">Facebook</a></p></div></footer>
+</main>
+
+<main id="pflege" data-view hidden><section class="band"><div class="in stackv" style="gap:36px"><div class="stackv"><h1 style="font-size:clamp(34px,5vw,52px)">Ein Formular ausfüllen, die Website macht den Rest</h1><p>So könnte das Nachführen aussehen. Probiert es aus: Was ihr hier ändert, seht ihr sofort im Plakat und in der Ansicht «Website». Gespeichert wird nichts.</p></div>
+<div class="ed"><form class="form" id="form"><label for="f-titel">Titel des Stücks<input type="text" id="f-titel" maxlength="60" value="Nicht meine Leiche!"></label><label for="f-unter">Untertitel<input type="text" id="f-unter" maxlength="90" value="Schwarze Komödie in drei Akten von Jack Smith"></label>
+<fieldset><legend>Farbe des Jahres</legend><div class="sw" id="sw"></div></fieldset>
+<label for="f-phase">Wo stehen wir im Theaterjahr?<select id="f-phase"><option value="proben">Proben laufen, Vorverkauf kommt</option><option value="verkauf" selected>Vorverkauf läuft</option><option value="pause">Saison vorbei</option></select></label>
+<fieldset id="amp"><legend>Wie viele Plätze gibt es noch?</legend></fieldset></form>
+<div class="prev"><div><span data-t="kicker"></span><strong data-t="titel"></strong><span data-t="unter"></span></div><svg viewBox="0 90 600 470" aria-hidden="true"><use href="#art" width="600" height="560"/></svg></div></div></div></section>
+<section class="band soft"><div class="in stackv" style="gap:28px"><h2>Vier Termine im Jahr, mehr nicht</h2><ol class="steps"><li><b>September</b><p>Neues Stück eröffnen: Titel, Inhalt, Rollen und Namen eintragen.</p></li><li><b>Dezember</b><p>Spieldaten, Vorverkauf und Plakatbild ergänzen.</p></li><li><b>Januar und Februar</b><p>Ampel pro Abend nachführen. Das geht am Handy und dauert Sekunden.</p></li><li><b>März</b><p>Fotos hochladen und «Saison vorbei» wählen. Das Stück wandert mit Besetzung und Bildern ins Archiv.</p></li></ol></div></section></main>
+
+<main id="plan" data-view hidden><section class="band join"><div class="in stackv"><h1 style="font-size:clamp(36px,5.4vw,52px);max-width:20ch">Neu starten zum 50. Geburtstag am 30. April 2027</h1><p style="font-size:19px">Die Theatergruppe wurde am 30. April 1977 gegründet. Das ist ein guter Anlass für eine neue Website, und die laufende Saison bleibt ungestört.</p></div></section>
+<section class="band"><div class="in stackv" style="gap:32px"><h2>Was die neue Seite besser macht</h2><div class="three"><div><h3>Das Stück zuerst</h3><p>Heute steht es unter «Programm», während die Startseite Fotos der Luzern-Reise 2019 zeigt. Neu sieht man in einer Sekunde, was gespielt wird und wann.</p></div><div><h3>Menschen statt Listen</h3><p>Besetzung und Mitglieder sind heute reine Namenslisten. Neu bekommt jede Rolle ein Porträt.</p></div><div><h3>Gemacht fürs Handy</h3><p>Heute bittet die Seite, das Telefon quer zu halten. Neu passt sich alles dem Bildschirm an.</p></div></div></div></section>
+<section class="band soft"><div class="in two"><div class="stackv"><h2>Tickets: Ampel statt Onlineshop</h2></div><div class="stackv"><p>Der Verkauf bleibt bei Flurettas, am Theatertelefon und an der Abendkasse. Die Website zeigt pro Abend, ob es noch Plätze gibt.</p><p>Der Saal hat 188 nummerierte Plätze, bei sieben Vorstellungen sind das 1316 Tickets. Ein Onlineverkauf neben dem Ladenverkauf braucht einen gemeinsamen Saalplan, sonst werden Plätze doppelt verkauft. Dazu kommen Gebühren auf ein Ticket von CHF 15.</p><p><strong>Später möglich:</strong> Wenn Flurettas im selben System verkauft, lässt sich ein Ticketshop anstelle der Ampel einbauen.</p></div></div></section>
+<section class="band"><div class="in two"><div class="stackv"><h2>Technik: übertragbar und selbst zu pflegen</h2></div><div class="stackv"><p>Der Entwurf ist eine normale Website. Gestaltung, Texte und Bilder lassen sich auf ein übliches Webhosting übertragen, und eure Adresse theatergruppeflims.ch kann bleiben. Dafür braucht es die Zugänge zu Domain und Hosting.</p><p>Das Formular unter «Pflege» ist eine Demo und speichert noch nichts. Für den Betrieb kommt ein Pflegesystem mit genau solchen festen Feldern dazu. Ihr füllt aus, das Design bleibt immer intakt.</p><p><strong>Der Test entscheidet:</strong> Zwei Mitglieder ohne Vorkenntnisse tragen ein Stück ein. Schaffen sie es in 30 Minuten ohne Hilfe, passt das System.</p></div></div></section>
+<section class="band soft"><div class="in stackv" style="gap:28px"><h2>Der Weg dahin</h2><ol class="steps"><li><b>Januar</b><p>Entwurf anschauen, Rückmeldungen sammeln, zwei Verantwortliche für die Pflege bestimmen.</p></li><li><b>30. Januar bis 20. Februar</b><p>Porträts im Kostüm und Szenenfotos machen. Die Gelegenheit kommt erst in einem Jahr wieder. An der bestehenden Seite ändert sich nichts.</p></li><li><b>März</b><p>Pflegesystem und Hosting testen und festlegen. Texte und Fotos zusammentragen.</p></li><li><b>April</b><p>Seite bauen, Archiv übernehmen, auf Handys testen.</p></li><li class="hot"><b>30. April 2027</b><p>Neue Website zum 50. Geburtstag aufschalten.</p></li><li><b>September</b><p>Die Gruppe trägt das Stück 2028 selbst ein. Dann zeigt sich, ob die Pflege wirklich einfach ist.</p></li></ol></div></section>
+<section class="band"><div class="in stackv" style="gap:32px"><h2>Das müssten wir von euch wissen</h2><ol class="q"><li><h3>Wer stellt die Ampel um?</h3><p>Flurettas kennt den Stand zuerst. Meldet der Laden ihn weiter, oder stellt er selbst um?</p></li><li><h3>Sind alle mit ihren Fotos einverstanden?</h3><p>Das betrifft neue Porträts und das Archiv, auch ehemalige Mitglieder. Wer nicht möchte, erscheint ohne Bild.</p></li><li><h3>Wer fotografiert?</h3><p>Neun Porträts vor demselben Hintergrund, an einem Abend, reichen.</p></li><li><h3>Wer fehlt auf der Liste?</h3><p>Regie, Bühnenbau, Maske und Technik sind heute nicht genannt. Sie gehören dazu.</p></li><li><h3>Gibt es Fotos von 2024 bis 2026?</h3><p>Die Galerie der Aufführungen endet mit 2023, und von diesem Jahr gibt es nur ein kleines Bild.</p></li><li><h3>Wie öffentlich ist das Vereinsleben?</h3><p>Vorschlag: wenige schöne Bilder von Reisen und Versammlungen zeigen, den Rest intern teilen.</p></li></ol></div></section></main>
+
+<dialog id="lb" aria-label="Fotos"><img id="lbi" alt=""><div><p id="lbt"></p><button id="lbp">Zurück</button><button id="lbn">Weiter</button><button id="lbx">Schliessen</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+const D=[['2027-01-30','Samstag, 30. Januar','Première'],['2027-02-04','Donnerstag, 4. Februar',''],['2027-02-06','Samstag, 6. Februar',''],['2027-02-11','Donnerstag, 11. Februar',''],['2027-02-13','Samstag, 13. Februar',''],['2027-02-18','Donnerstag, 18. Februar',''],['2027-02-20','Samstag, 20. Februar','Dernière']];
+const ST={ok:'Plätze frei',few:'Nur noch wenige Plätze',no:'Ausverkauft'};
+const COL=[['#b3202c','Rot'],['#1f5a4c','Tannengrün'],['#22478f','Blau'],['#7a2f6b','Violett']];
+let S={titel:'Nicht meine Leiche!',unter:'Schwarze Komödie in drei Akten von Jack Smith',col:'#b3202c',phase:'verkauf',a:['no','ok','few','ok','no','ok','few'],sel:1};
+const put=(k,t)=>all(`[data-t=${k}]`).forEach(e=>e.textContent=t);
+function draw(){
+ document.documentElement.style.setProperty('--acc',S.col);
+ const p=S.phase,off=p==='pause';
+ put('titel',S.titel||'Titel des Stücks');put('unter',S.unter);
+ put('kicker',{proben:'Unser Stück 2027. Vorverkauf ab 2. Januar',verkauf:'Unser Stück 2027. Jetzt im Vorverkauf',pause:'Das war unser Stück 2027. Danke fürs Kommen!'}[p]);
+ put('fakt',off?'Bis zum nächsten Mal':'7 Vorstellungen');put('faktsub',off?'Première jeweils Ende Januar':'30. Januar bis 20. Februar 2027');
+ put('ttitel',off?'Der Vorhang ist gefallen':'Wähle deinen Abend');
+ put('tsub',{proben:'Der Vorverkauf startet am Samstag, 2. Januar, um 6.30 Uhr bei Flurettas in Flims Dorf.',verkauf:'Tippe auf ein Datum, um zu sehen, ob es noch Plätze gibt und wie du zu Tickets kommst.',pause:'Im September beginnen die Proben für das nächste Stück. Die neuen Daten findest du dann hier.'}[p]);
+ $('calbox').hidden=off;$('bsp').hidden=p!=='verkauf';
+ $('cta').textContent=off?'Mitmachen':'Termine und Tickets';$('cta').href=off?'#mitmachen':'#termine';
+ let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<span class="h">${d}</span>`).join('');
+ for(let i=0;i<28;i++){const d=new Date(2027,0,25+i),n=d.getDate(),k=D.findIndex(x=>+x[0].slice(5,7)===d.getMonth()+1&&+x[0].slice(8)===n),m=i===0||n===1?(d.getMonth()?' Feb.':' Jan.'):'';
+  h+=k<0?`<span class="d">${n}${m&&'.'+m}</span>`:`<button data-k="${k}" class="${p==='verkauf'?S.a[k]:''}" aria-pressed="${k===S.sel}" aria-label="${D[k][1]}${p==='verkauf'?', '+ST[S.a[k]]:''}">${n}<small>${p==='verkauf'?{ok:'frei',few:'wenige',no:'voll'}[S.a[k]]:'20 Uhr'}</small></button>`}
+ const f=document.activeElement?.dataset?.k;$('cal').innerHTML=h;if(f)$('cal').querySelector(`[data-k="${f}"]`)?.focus();
+ const x=D[S.sel],s=p==='verkauf'?S.a[S.sel]:'wait';
+ $('tick').innerHTML=`<h3>${x[1]}</h3>${x[2]?`<p><strong>${x[2]}</strong></p>`:''}<p class="st ${s}">${ST[s]||'Vorverkauf ab 2. Januar'}</p>`+(s==='no'?'<p>Dieser Abend ist voll. Wähle im Kalender ein anderes Datum.</p>':`<dl><dt>Beginn</dt><dd>20.00 Uhr, Bar ab 19.00 Uhr</dd><dt>Eintritt</dt><dd>CHF 15.–</dd><dt>Vor Ort</dt><dd>Flurettas, Flims Dorf</dd><dt>Telefon</dt><dd><a href="tel:+41764931424">076 493 14 24</a></dd></dl><p class="small">Dienstag bis Samstag, zu den Öffnungszeiten von Flurettas. Keine Reservationen per SMS. Reservierte Tickets bitte bis 19.30 Uhr an der Abendkasse abholen.</p>`);
+}
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.k;draw()}};
+// Formular
+$('sw').innerHTML=COL.map((c,i)=>`<label for="c${i}"><input type="radio" name="col" id="c${i}" value="${c[0]}"><i style="background:${c[0]}"></i>${c[1]}</label>`).join('');
+$('amp').insertAdjacentHTML('beforeend',D.map((d,i)=>`<label class="row" for="a${i}">${d[1]}<select id="a${i}">${Object.entries(ST).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`).join(''));
+const fill=()=>{$('f-titel').value=S.titel;$('f-unter').value=S.unter;$('f-phase').value=S.phase;COL.forEach((c,i)=>$('c'+i).checked=c[0]===S.col);S.a.forEach((v,i)=>$('a'+i).value=v);$('amp').hidden=S.phase!=='verkauf'};
+$('form').oninput=()=>{S={...S,titel:$('f-titel').value,unter:$('f-unter').value,phase:$('f-phase').value,col:COL.find((c,i)=>$('c'+i).checked)[0],a:D.map((d,i)=>$('a'+i).value)};$('amp').hidden=S.phase!=='verkauf';draw()};
+$('form').onsubmit=e=>e.preventDefault();
+// Besetzung: Rolle, Beschreibung, Name, Grund, Kleid, Haar, Frisur, Zubehör
+const K='#1c1517',C=[
+['Herbert Schmid','Bestatter','Rino Walder','#c9b7a6',K,'#5b4636','k','<path d="M66 50h68v8H66zM78 14h44v38H78z" fill="#1c1517"/><path d="M78 42h44v7H78z" fill="#b3202c"/>'],
+['David Berger','Bräutigam','Mario Zindel','#e0a13c','#2d3a55','#3b2a20','k','<path d="M84 152l16 8 16-8v18l-16-8-16 8z" fill="#fff"/>'],
+['Julia Hardegger','Braut','Cynthia Lechmann','#d9858b','#fff','#7a4a28','l','<path d="M62 52Q100 18 138 52L158 190H134L128 70Q100 44 72 70L66 190H42Z" fill="#fff" opacity=".85"/>'],
+['Helen Hardegger','Brautmutter','Esther Parpan','#7fa3b5','#7a2f6b','#b9aeb0','l','<ellipse cx="100" cy="48" rx="58" ry="10" fill="#7a2f6b"/><path d="M72 46Q100 6 128 46Z" fill="#7a2f6b"/><circle cx="126" cy="38" r="9" fill="#f4d58a"/>'],
+['Irmgard Albin','Trauernde Witwe','Sabina Schär','#a9a2ad',K,'#8d8587','l','<path d="M58 58Q100 14 142 58V112Q100 128 58 112Z" fill="#1c1517" opacity=".55"/><path d="M62 50Q100 14 138 50Z" fill="#1c1517"/>'],
+['Kevin Pfister','Lehrling','Nick Michel','#93ad6d','#51606b','#a8642c','k','<path d="M66 56Q100 18 134 56Z" fill="#b3202c"/><path d="M108 50h50v8h-50z" fill="#8d1822"/>'],
+['Ivan Koslowski','Mafiaboss','Erio Zoppi','#8b3a3f','#3a3036',K,'k','<path d="M50 54h100v9H50zM70 54Q74 20 100 26Q126 20 130 54Z" fill="#2a2226"/><path d="M76 76h21v11H76zM103 76h21v11h-21zM96 79h8v3h-8z" fill="#1c1517"/>'],
+['Martina Imhof','Elektrikerin','Fiona Neri','#5f86b8','#e58a2b','#4b2f1f','l','<path d="M62 60Q64 22 100 22Q136 22 138 60Z" fill="#f2c230"/><path d="M56 57h88v8H56z" fill="#d9a514"/>'],
+['Patricia','Leichtes Mädchen von der Herzchen-Bar','Svenja Caviezel','#e8b0b8','#c2185b','#e9c763','l','<path d="M100 186c-26-18-18-34-8-34 5 0 8 5 8 5s3-5 8-5c10 0 18 16-8 34z" fill="#fff"/>']];
+$('cast').innerHTML=C.map(c=>`<figure><svg viewBox="0 0 200 220" style="--c:${c[3]}" aria-hidden="true">${c[6]==='l'?`<path d="M58 84Q58 34 100 34Q142 34 142 84V150H58Z" fill="${c[5]}"/>`:''}<path d="M20 220Q22 150 82 142H118Q178 150 180 220Z" fill="${c[4]}"/><path d="M84 112h32v34q-16 16-32 0z" fill="#d99b7c"/><ellipse cx="100" cy="86" rx="32" ry="39" fill="#f2c3a4"/><path d="M68 80Q66 42 100 42Q134 42 132 80Q124 60 100 60Q76 60 68 80Z" fill="${c[5]}"/><circle cx="88" cy="84" r="3.5"/><circle cx="112" cy="84" r="3.5"/><path d="M88 104q12 9 24 0" fill="none" stroke="#1c1517" stroke-width="3" stroke-linecap="round"/>${c[7]}</svg><figcaption><b>${c[0]}</b><span>${c[1]}</span><em>${c[2]}</em></figcaption></figure>`).join('')+'<div class="slot"><b>Und hinter der Bühne?</b><span>Platz für Regie, Bühnenbau, Maske und Technik</span></div>';
+$('names').innerHTML='Milo Beeli,Ursula Bundi,Carli Camenisch,Svenja Caviezel,Adriano Frigo,Maaike Frigo,Heidi Hug,Martin Hug,Seraina Hug,Rico Joos,Cynthia Lechmann,Ursula Manser,Reto Meuli,Ladina Michel,Nick Michel,Fiona Neri,Esther Parpan,Silvana Pleisch,Sabina Schär,Alissa Schneller,Frederik Siebenhaar,Silla Siebenhaar,Gina Spreiter,Andrea Stadler,Pascal Streiff,Reto Walder,Rino Walder,Markus Wirz,Mario Zindel,Erio Zoppi'.split(',').map(n=>`<li>${n}</li>`).join('');
+// Archiv
+const A=[[2019,'Jetzt kunnts nit guat',3],[2023,'Das isch Näbasach',1],[2020,'D Liich im Schrank',4],[2018,'Kreuzmordrätsel',2],[2017,'Dr Maischterboxer',4],[2016,'As krumms Ding',4],[2015,'Im Wii ligt dWohrheit',4],[2014,'Au das no!',4],[2013,'Wo isch mis Köfferli',4],[2012,'Dr Chef weiss vo nüt',1],[2011,'Rente gut alles gut',4],[2010,'A verhängnisvolli Nacht',4]];
+$('arch').innerHTML=A.map((a,i)=>`<button data-i="${i}"><img loading="lazy" src="../public/img/${a[0]}-0.jpg" alt=""><b>${a[1]}</b><span class="small">${a[0]}, ${a[2]===1?'1 Foto':a[2]+' Fotos'}</span></button>`).join('')+'<div class="slot"><b>2024 bis 2026</b><span>Diese Fotos fehlen noch</span></div>';
+let L=[0,0];const show=()=>{const a=A[L[0]];$('lbi').src=`../public/img/${a[0]}-${L[1]}.jpg`;$('lbi').alt=`Foto zu «${a[1]}», ${a[0]}`;$('lbt').textContent=`${a[1]}, ${a[0]}. Foto ${L[1]+1} von ${a[2]}`;$('lbp').hidden=$('lbn').hidden=a[2]<2},mv=d=>{const n=A[L[0]][2];L[1]=(L[1]+d+n)%n;show()};
+$('arch').onclick=e=>{const b=e.target.closest('button');if(b){L=[+b.dataset.i,0];show();$('lb').showModal()}};
+$('lbp').onclick=()=>mv(-1);$('lbn').onclick=()=>mv(1);$('lbx').onclick=()=>$('lb').close();
+$('lb').onkeydown=e=>{if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)};$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};
+// Ansichten
+const go=()=>{const el=$(location.hash.slice(1))||$('website'),v=el.closest('[data-view]')||$('website');all('[data-view]').forEach(x=>x.hidden=x!==v);all('#frame nav a').forEach(a=>a.getAttribute('href')==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));el===v?scrollTo({top:0,behavior:'instant'}):el.scrollIntoView()};
+addEventListener('hashchange',go);
+const start=d=>{if(d&&Array.isArray(d.a))S={...S,...d};fill();draw();go()};
+const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(start):start(H?.data);
+}
+</script></body></html>
