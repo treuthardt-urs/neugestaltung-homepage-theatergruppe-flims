@@ -15,9 +15,9 @@ button,select,input{font:inherit;color:inherit}button,a,select,input{outline-off
 /* Website */
 .nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:var(--bg)}
 .nav img{height:58px;width:auto;background:#fff}
-.nav div{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
-.nav div a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;font-weight:600;min-height:44px}
-.nav div a:hover{text-decoration:underline}
+.nav nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+.nav nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;font-weight:600;min-height:44px}
+.nav nav a:hover{text-decoration:underline}
 .hero{background:var(--acc);color:#fff;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:24px;padding-inline:0}
 .hero .txt{padding-block:clamp(36px,6vw,88px);display:grid;gap:20px;align-self:center}
@@ -65,7 +65,7 @@ dialog img{width:100%;height:min(68vh,720px);object-fit:contain}
 dialog div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px}dialog p{flex:1 1 200px}
 dialog button{min-height:44px;min-width:44px;padding:6px 16px;border-radius:6px;border:1px solid #fff8;background:none;color:#fff;cursor:pointer}
 @media(max-width:860px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.three,footer .in{grid-template-columns:minmax(0,1fr)}.sp{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.nav{display:grid;gap:6px}.nav div{margin:0 -8px}.cast,.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.year,ol.q{grid-template-columns:minmax(0,1fr)}.names{columns:2 120px}.cal button small{font-size:12px;font-weight:500}}
+@media(max-width:600px){.nav{display:grid;gap:6px}.nav nav{margin:0 -8px}.cast,.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.year,ol.q{grid-template-columns:minmax(0,1fr)}.names{columns:2 120px}.cal button small{font-size:12px;font-weight:500}}
 @media(prefers-reduced-motion:reduce){.toe{animation:none}html{scroll-behavior:auto}}
 
 .hero .pl{width:100%;max-height:600px;object-fit:contain;align-self:end}
@@ -109,3 +109,12 @@ dialog video,dialog .yt{width:100%;height:min(68vh,720px);border:0;border-radius
 .facts b{display:block;font:400 26px/1.15 Gloock,serif}.facts span{display:block;margin-top:4px;color:#52474a}
 @media(max-width:1000px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li{grid-template-columns:48px minmax(0,1fr);align-items:center;gap:16px}}
 @media(max-width:600px){.facts ul{grid-template-columns:minmax(0,1fr);gap:10px}.facts li{padding:16px}}
+/* Tickets, Saalplan, Unterseiten, Mach mit */
+.seite{font-size:clamp(36px,5.4vw,60px)}.klein{font-size:28px}.mittel{font-size:clamp(26px,3vw,34px)}
+.zweik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tkarte{background:var(--bg);border-radius:10px;padding:clamp(20px,3vw,30px);display:grid;gap:10px;align-content:start}.tkarte h4{margin:0;font:400 25px/1.15 Gloock,serif}
+.saal{background:var(--bg);border-radius:10px;padding:0 clamp(16px,3vw,30px)}.saal summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:56px}.saal[open]{padding-bottom:22px}.saal img{width:100%;border-radius:6px}
+.schieb{overflow-x:auto;margin-top:12px}.plan{display:block;width:100%;min-width:600px;max-width:820px;height:auto}
+.plan rect{fill:var(--soft);stroke:var(--mute)}.plan text{font:600 14px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.plan .buehne{fill:var(--acc);stroke:none}.plan .gross{font-size:18px}.plan .buehne+.gross{fill:#fff}
+.join{padding-block:clamp(60px,8vw,120px)}.join .two{align-items:center}.reise{background:#fff;color:#1c1517;border-radius:10px;padding:clamp(24px,4vw,44px);display:grid;gap:12px}.reise h3{font-size:clamp(34px,4.4vw,52px)}
+@media(max-width:700px){.zweik{grid-template-columns:minmax(0,1fr)}}

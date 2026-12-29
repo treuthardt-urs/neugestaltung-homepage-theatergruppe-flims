@@ -34,7 +34,7 @@ create table public.medien (
   id uuid primary key default gen_random_uuid(),
   typ text not null check (typ in ('foto','video','youtube')),
   pfad text not null, titel text not null default '', jahr int not null,
-  zweck text not null default 'aktuell',          -- 'aktuell', 'plakat' oder 'rolle:<id>'
+  zweck text not null default 'aktuell',          -- 'aktuell', 'plakat', 'saalplan' oder 'rolle:<id>'
   status text not null default 'wartet' check (status in ('wartet','frei')),
   von text not null default '', erstellt timestamptz not null default now()
 );

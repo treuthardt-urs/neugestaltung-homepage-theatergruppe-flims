@@ -3,6 +3,14 @@
 Website der Theatergruppe Flims mit Pflegebereich unter `/pflege`. Sprache: Schweizer Hochdeutsch («ss» statt Eszett).
 **Aussehen, Texte und Abläufe bitte exakt übernehmen.** `src/styles.css` und die Texte sind abgenommen.
 
+## Seiten
+- `/` Startseite, Reihenfolge der Abschnitte beibehalten: Plakat, Fakten, Handlung, Termine mit Tickets und Saalplan, Wer spielt, Theaterbar, Neues (nur wenn es Beiträge gibt), Rückblick, Verein, Mach mit, Sponsoren
+- `/verein` Geschichte, Theaterreise, Vorstand, Spielkommission, Mitglieder
+- `/archiv` alle bisherigen Stücke mit Fotos
+- `/pflege` Pflegebereich, `/rechtliches` Impressum und Datenschutz
+
+Der Saalplan ist gezeichnet. Ein freigegebenes Bild mit `zweck = 'saalplan'` ersetzt ihn.
+
 ## Was die App braucht
 - Backend mit Datenbank, Login und privater Dateiablage. Schema und Regeln: `supabase/migrations/0001_grundlage.sql`, Startinhalte: `0002_startinhalte.sql`.
 - `src/lib/speicher.ts` ist die einzige Stelle, die mit dem Backend spricht. Ohne Verbindung läuft ein Testmodus im Browser. **Auf der veröffentlichten Seite darf der Testmodus nicht aktiv sein.**

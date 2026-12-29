@@ -8,6 +8,9 @@ import { DatenProvider } from "./lib/kontext";
 import Home from "./pages/Home";
 import Pflege from "./pages/Pflege";
 import Rechtliches from "./pages/Rechtliches";
-createRoot(document.getElementById("root")!).render(<StrictMode><DatenProvider><BrowserRouter><Routes>
+import { Archiv, Verein } from "./pages/Verein";
+import { Sprung } from "./lib/rahmen";
+createRoot(document.getElementById("root")!).render(<StrictMode><DatenProvider><BrowserRouter><Sprung /><Routes>
+  <Route path="/verein" element={<Verein />} /><Route path="/archiv" element={<Archiv />} />
   <Route path="/pflege" element={<Pflege />} /><Route path="/rechtliches" element={<Rechtliches />} /><Route path="*" element={<Home />} />
 </Routes></BrowserRouter></DatenProvider></StrictMode>);

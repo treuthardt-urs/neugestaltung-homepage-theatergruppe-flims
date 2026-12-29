@@ -34,3 +34,14 @@ export function Figur({ art }: { art: string }) {
     <path d="M68 80Q66 42 100 42Q134 42 132 80Q124 60 100 60Q76 60 68 80Z" fill={f.haar} /><circle cx="88" cy="84" r="3.5" /><circle cx="112" cy="84" r="3.5" />
     <path d="M88 104q12 9 24 0" fill="none" stroke="#1c1517" strokeWidth="3" strokeLinecap="round" /><g dangerouslySetInnerHTML={{ __html: f.extra }} /></svg>;
 }
+
+// Saalplan nach dem Plan der bisherigen Website: 14 Reihen zu 13 Plätzen und 6 Plätze an der Seite.
+// Ein im Pflegebereich hochgeladener Saalplan ersetzt diese Zeichnung.
+export function Saalplan() {
+  const plaetze: [number, number, number][] = [];
+  for (let r = 0; r < 14; r++) for (let k = 0; k < 13; k++) plaetze.push([r * 13 + k + 1, 10 + (k < (r >= 12 ? 8 : 7) ? k : k + 2) * 40, 530 - r * 30 - [5, 8, 11].filter(x => r >= x).length * 18]);
+  [545, 515, 485, 425, 395, 365].forEach((y, i) => plaetze.push([183 + i, 640, y]));
+  return <svg className="plan" viewBox="0 0 690 650" role="img" aria-label="Saalplan mit 188 nummerierten Plätzen. Platz 1 bis 13 sind in der ersten Reihe vor der Bühne, die Plätze 170 bis 182 in der letzten. Die Plätze 183 bis 188 sind rechts an der Seite.">
+    {plaetze.map(([n, x, y]) => <g key={n}><rect x={x} y={y} width="37" height="27" rx="4" /><text x={x + 18.5} y={y + 19}>{n}</text></g>)}
+    <rect className="buehne" x="10" y="592" width="597" height="44" rx="4" /><text className="gross" x="308" y="621">Bühne</text><text className="gross" x="330" y="38">Ausgang hinten</text></svg>;
+}

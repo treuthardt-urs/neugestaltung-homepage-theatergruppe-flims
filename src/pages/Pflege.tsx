@@ -4,7 +4,7 @@ import { useDaten } from "../lib/kontext";
 import { AMPEL, datumLang, jetzt, phase, uhr, youtubeId, type Ampel, type Barabend, type Medium, type Mitglied, type Rolle, type Stueck } from "../lib/daten";
 import { FIGUREN } from "../lib/zeichnungen";
 import * as S from "../lib/speicher";
-import { MedienBild } from "./Home";
+import { MedienBild } from "../lib/rahmen";
 
 const id = () => crypto.randomUUID();
 const wert = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -84,13 +84,13 @@ async function verkleinern(f: File): Promise<Blob> {
 function MedienTeil({ tun, admin }: { tun: Tun; admin: boolean }) {
   const { d } = useDaten(), s = d.stueck[0], [zweck, setZweck] = useState("aktuell"), [l, setL] = useState(false);
   const wartet = d.medien.filter(m => m.status === "wartet"), frei = d.medien.filter(m => m.status === "frei");
-  const wofuer = (m: Medium) => m.zweck === "aktuell" ? "Startseite" : m.zweck === "plakat" ? "Plakatbild" : `Porträt ${d.rollen.find(r => "rolle:" + r.id === m.zweck)?.rolle ?? "(Rolle gelöscht)"}`;
+  const wofuer = (m: Medium) => m.zweck === "aktuell" ? "Startseite" : m.zweck === "plakat" ? "Plakatbild" : m.zweck === "saalplan" ? "Saalplan" : `Porträt ${d.rollen.find(r => "rolle:" + r.id === m.zweck)?.rolle ?? "(Rolle gelöscht)"}`;
   const ab = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); const form = e.currentTarget, f = new FormData(form), dateien = f.getAll("datei").filter((x): x is File => x instanceof File && x.size > 0), yt = wert(f, "yt"), titel = wert(f, "titel"); setL(true);
     const ok = await tun(async () => {
       if (!dateien.length && !yt) throw new Error("Wähle eine Datei aus oder füge einen YouTube-Link ein.");
       if (yt && !youtubeId(yt)) throw new Error("Das ist kein gültiger YouTube-Link.");
-      if (zweck !== "aktuell" && (yt || dateien.length !== 1 || !dateien[0].type.startsWith("image/"))) throw new Error("Für Plakat und Porträt braucht es genau ein Foto.");
+      if (zweck !== "aktuell" && (yt || dateien.length !== 1 || !dateien[0].type.startsWith("image/"))) throw new Error("Für Plakat, Saalplan und Porträt braucht es genau ein Foto.");
       for (const x of dateien) { if (x.type.startsWith("video/") && !["video/mp4", "video/webm"].includes(x.type)) throw new Error(`«${x.name}»: Bitte als MP4 hochladen oder über YouTube einbinden.`); if (x.type.startsWith("video/") && x.size > VIDEO_MB * 1048576) throw new Error(`«${x.name}» ist grösser als ${VIDEO_MB} MB. Lade es auf YouTube und füge den Link ein.`); }
       const basis = { titel, jahr: s.jahr, zweck, status: (admin ? "frei" : "wartet") as Medium["status"], von: "" };
       for (const x of dateien) { const v = x.type.startsWith("video/"); await S.hochladen({ ...basis, id: id(), typ: v ? "video" : "foto" }, v ? x : await verkleinern(x), `${v ? "Video" : "Foto"} hochgeladen: ${titel}`); }
@@ -102,7 +102,7 @@ function MedienTeil({ tun, admin }: { tun: Tun; admin: boolean }) {
     {admin && m.status === "wartet" && <button className="b h" onClick={() => void tun(() => S.speichern("medien", { ...m, status: "frei" }, `Freigegeben: ${m.titel}`), "Freigegeben und auf der Website.")}>Freigeben</button>}
     {(admin || m.status === "wartet") && <Loeschen was={m.titel || "Medium"} tun={() => void tun(() => S.loeschen("medien", m.id, `Foto/Video gelöscht: ${m.titel}`), "Gelöscht.")} />}</div>;
   return <><h2>Fotos und Videos</h2><form className="karte" onSubmit={ab}><p>{admin ? "Was du hochlädst, ist sofort auf der Website." : "Was du hochlädst, prüft zuerst die Administration. Danach erscheint es auf der Website."}</p>
-    <label htmlFor="m-z">Wofür?<select id="m-z" value={zweck} onChange={e => setZweck(e.target.value)}><option value="aktuell">Neues auf der Startseite</option><option value="plakat">Plakatbild zum Stück</option>{d.rollen.map(r => <option key={r.id} value={"rolle:" + r.id}>Porträt: {r.rolle}, {r.name}</option>)}</select></label>
+    <label htmlFor="m-z">Wofür?<select id="m-z" value={zweck} onChange={e => setZweck(e.target.value)}><option value="aktuell">Neues auf der Startseite</option><option value="plakat">Plakatbild zum Stück</option><option value="saalplan">Saalplan mit Sitznummern</option>{d.rollen.map(r => <option key={r.id} value={"rolle:" + r.id}>Porträt: {r.rolle}, {r.name}</option>)}</select></label>
     <label htmlFor="m-d">Fotos oder Videos<input id="m-d" name="datei" type="file" accept="image/*,video/mp4,video/webm" multiple={zweck === "aktuell"} /><small>Videos als MP4 bis {VIDEO_MB} MB. Längere Videos bitte auf YouTube laden.</small></label>
     {zweck === "aktuell" && <label htmlFor="m-y">Oder YouTube-Link<input id="m-y" name="yt" type="url" placeholder="https://www.youtube.com/watch?v=" /></label>}<label htmlFor="m-t">Was ist zu sehen?<input id="m-t" name="titel" required maxLength={100} /></label>
     <label style={{ display: "flex", gap: 12, alignItems: "start" }} htmlFor="m-e"><input id="m-e" type="checkbox" required style={{ width: 24, minHeight: 24, flex: "none" }} />Alle Personen im Bild sind einverstanden</label><button className="b h" disabled={l}>{l ? "Wird hochgeladen" : "Hochladen"}</button></form>
